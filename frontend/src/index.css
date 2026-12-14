@@ -1,0 +1,503 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════
+   1970s VINTAGE PRINT / LEDGER-BOOK DESIGN SYSTEM
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --paper: #F1E6D0;
+  --paper-alt: #E8D9B8;
+  --paper-deep: #DFCBA0;
+  --ink: #2B2015;
+  --ink-soft: #55452F;
+  --rust: #B8502E;
+  --rust-dark: #8C3B20;
+  --mustard: #C6931A;
+  --mustard-deep: #8F6710;
+  --olive: #5C6B35;
+  --olive-deep: #414C22;
+  --line: rgba(43,32,21,0.18);
+  --line-strong: rgba(43,32,21,0.35);
+
+  --font-display: 'Anton', 'Nunito', sans-serif;
+  --font-serif: 'Fraunces', serif;
+  --font-body: 'Karla', sans-serif;
+  --font-data: 'Courier Prime', monospace;
+}
+
+/* ─── Global Font-Family Enforcement ────────────────────────────── */
+.font-mono, code, kbd, samp, pre {
+  font-family: var(--font-data) !important;
+}
+.font-serif {
+  font-family: var(--font-serif) !important;
+}
+.font-sans {
+  font-family: var(--font-body) !important;
+}
+
+/* ─── Base resets & Canvas ─────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+html, body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.app-canvas {
+  background-color: var(--paper);
+  min-height: 100vh;
+}
+
+*, *::before, *::after {
+  border-radius: 0 !important;
+}
+
+/* ─── Halftone paper-grain overlay ────────────────────────────── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: radial-gradient(circle, var(--ink) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+}
+
+/* ─── Selection ───────────────────────────────────────────────── */
+::selection {
+  background: var(--rust);
+  color: var(--paper);
+}
+
+/* ─── Scrollbar ───────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--paper-alt); }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border: 1px solid var(--paper-alt); }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-soft); }
+
+/* ─── Form inputs ─────────────────────────────────────────────── */
+input, select, textarea {
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  font-family: var(--font-data);
+  padding: 10px 14px;
+  font-size: 13px;
+  transition: border-color 0.15s;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--rust);
+  box-shadow: 2px 2px 0 var(--rust-dark);
+}
+input::placeholder, textarea::placeholder {
+  color: var(--ink-soft);
+  opacity: 0.65;
+  font-family: var(--font-data);
+}
+select {
+  cursor: pointer;
+}
+
+/* ─── Vintage button base ─────────────────────────────────────── */
+.btn-vintage {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-data);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 10px 20px;
+  border: 2px solid var(--ink);
+  background: var(--rust);
+  color: var(--paper);
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: all 0.1s;
+  position: relative;
+  user-select: none;
+}
+.btn-vintage:hover {
+  background: var(--rust-dark);
+  color: var(--paper);
+}
+.btn-vintage:active {
+  box-shadow: 1px 1px 0 var(--ink);
+  transform: translate(3px, 3px);
+}
+.btn-vintage:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: 2px 2px 0 var(--ink);
+  transform: none;
+}
+
+.btn-vintage--outline {
+  background: var(--paper);
+  color: var(--ink);
+}
+.btn-vintage--outline:hover {
+  background: var(--paper-alt);
+  color: var(--ink);
+}
+
+.btn-vintage--mustard {
+  background: var(--mustard);
+  color: var(--paper);
+}
+.btn-vintage--mustard:hover {
+  background: var(--mustard-deep);
+}
+
+/* ─── Navbar masthead rule ────────────────────────────────────── */
+.nav-vintage {
+  background: var(--paper-alt);
+  color: var(--ink);
+  border-bottom: 3px double var(--ink);
+}
+
+.nav-link {
+  font-family: var(--font-data) !important;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  transition: all 0.1s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+.nav-link:hover {
+  background: var(--paper-deep);
+  color: var(--ink);
+}
+.nav-link.active {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 2px 2px 0 var(--rust);
+}
+
+/* ─── Section label (§ prefix + dashed rule) ──────────────────── */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-data);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rust-dark);
+}
+.section-label::before {
+  content: '§';
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--rust);
+  line-height: 1;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 0;
+  border-top: 1.5px dashed var(--line-strong);
+}
+
+/* ─── Torn ticket / dashed divider ────────────────────────────── */
+.ticket-divider {
+  width: 64px;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--rust) 0,
+    var(--rust) 6px,
+    transparent 6px,
+    transparent 10px
+  );
+  margin: 14px auto;
+}
+
+/* ─── Rubber stamp badges ─────────────────────────────────────── */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-data);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border: 1.5px solid currentColor;
+  background: transparent;
+  transform: rotate(-2deg);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.stamp-rust { color: var(--rust); border-color: var(--rust); }
+.stamp-olive { color: var(--olive); border-color: var(--olive); }
+.stamp-mustard { color: var(--mustard-deep); border-color: var(--mustard-deep); }
+.stamp-ink { color: var(--ink-soft); border-color: var(--ink-soft); }
+
+.stamp-safe { color: var(--olive-deep); border-color: var(--olive); background: rgba(92,107,53,0.08); }
+.stamp-moderate { color: var(--mustard-deep); border-color: var(--mustard); background: rgba(198,147,26,0.08); }
+.stamp-reach { color: var(--rust-dark); border-color: var(--rust); background: rgba(184,80,46,0.08); }
+
+/* ─── Index Card / Form Panel with top-left punch holes ───────── */
+.form-panel {
+  background: var(--paper-alt);
+  border: 2px solid var(--ink);
+  position: relative;
+  padding: 24px;
+}
+.form-panel::before,
+.form-panel::after {
+  content: '';
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50% !important;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+}
+.form-panel::before { top: 10px; left: 12px; }
+.form-panel::after  { top: 10px; left: 27px; }
+
+/* ─── Ticket Stub Tab Switcher ────────────────────────────────── */
+.ticket-tabs {
+  display: flex;
+  position: relative;
+}
+.ticket-tab {
+  font-family: var(--font-data);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 10px 18px;
+  border: 2px solid var(--ink);
+  background: var(--paper-alt);
+  color: var(--ink-soft);
+  cursor: pointer;
+  position: relative;
+  margin-right: -2px;
+  transition: all 0.1s;
+}
+.ticket-tab:hover {
+  background: var(--paper-deep);
+  color: var(--ink);
+}
+.ticket-tab.active {
+  background: var(--paper);
+  color: var(--rust-dark);
+  border-bottom-color: var(--paper);
+  z-index: 2;
+}
+.ticket-tab-punch {
+  position: absolute;
+  top: 50%;
+  right: -5px;
+  transform: translateY(-50%);
+  width: 9px;
+  height: 9px;
+  border-radius: 50% !important;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  z-index: 3;
+}
+
+/* ─── Stats Row — Ledger totals line framing ──────────────────── */
+.ledger-stats-row {
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  background: var(--paper-alt);
+  display: grid;
+}
+.ledger-stat-item {
+  padding: 16px 12px;
+  text-align: center;
+  position: relative;
+}
+.ledger-stat-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 12%;
+  bottom: 12%;
+  width: 0;
+  border-right: 1px dashed var(--line-strong);
+}
+
+/* ─── Result / List Cards with thick rust stripe ──────────────── */
+.result-card {
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-left: 4px solid var(--rust);
+  box-shadow: 2px 2px 0 var(--line-strong);
+  display: flex;
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, border-color 0.15s ease-out;
+}
+.result-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 5px 5px 0 var(--ink);
+  border-color: var(--ink);
+}
+.result-card__index {
+  padding: 16px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-data);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--rust-dark);
+  border-right: 1px dashed var(--line-strong);
+  background: var(--paper-alt);
+  min-width: 48px;
+}
+
+/* ─── Tables — Printed Ledger Header Band ─────────────────────── */
+.ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-body);
+  font-size: 13px;
+}
+.ledger-table th {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-data);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 2px solid var(--ink);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+.ledger-table th:hover {
+  color: var(--mustard);
+}
+.ledger-table td {
+  padding: 10px 14px;
+  border-bottom: 1px dashed var(--line-strong);
+  color: var(--ink-soft);
+  vertical-align: middle;
+}
+.ledger-table tr:nth-child(even) td {
+  background: var(--paper-alt);
+}
+.ledger-table tr:nth-child(odd) td {
+  background: var(--paper);
+}
+.ledger-table tr:hover td {
+  background: var(--paper-deep);
+  color: var(--ink);
+}
+.ledger-table .td-number {
+  font-family: var(--font-data);
+  font-weight: 700;
+}
+
+/* ─── Square Pagination Buttons ───────────────────────────────── */
+.pagination-btn {
+  font-family: var(--font-data);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 8px 12px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.1s;
+  user-select: none;
+}
+.pagination-btn:hover:not(:disabled) {
+  background: var(--paper-alt);
+  border-color: var(--ink);
+}
+.pagination-btn.active {
+  background: var(--rust);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.pagination-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ─── Hero Headline styling ───────────────────────────────────── */
+.hero-headline {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--rust-dark);
+  line-height: 1.15;
+}
+
+/* ─── Micro label (Courier Prime, small uppercase) ────────────── */
+.micro-label {
+  font-family: var(--font-data);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ─── Chart frame (Paper Container) ────────────────────────────── */
+.chart-frame {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--line-strong);
+  padding: 20px;
+}
+.chart-frame__title {
+  font-family: var(--font-data);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rust-dark);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px dashed var(--line-strong);
+}
+
+/* ─── Keyboard Focus States ───────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 2px;
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: none;
+}
+
+/* ─── Interactive Stat Items ──────────────────────────────────── */
+.ledger-stat-item {
+  transition: background-color 0.15s ease-out;
+}
+
+/* ─── Button active micro-feedback ────────────────────────────── */
+.btn-vintage {
+  transition: all 0.1s ease-out;
+}
