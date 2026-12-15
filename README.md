@@ -452,9 +452,5 @@ App runs at `http://localhost:3000` — proxies `/api/*` to the local backend au
 
 ---
 
-## 👤 Author
 
-**Name:** Imran Khasim  
-**GitHub:** [https://github.com/imran17-wq](https://github.com/imran17-wq)  
-**LinkedIn:** [https://www.linkedin.com/in/imrankhasim](https://www.linkedin.com/in/imrankhasim)
 
